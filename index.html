@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucknow Apna Ghar - Find Your Dream Property in Lucknow</title>
+    <style>
+        /* General Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e67e22;
+        }
+        .logo span {
+            color: #2c3e50;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        .nav-links a {
+            font-weight: 600;
+            color: #2c3e50;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #e67e22;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            display: inline-flex;
+            gap: 10px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .search-box select, .search-box input {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            flex: 1;
+            font-size: 14px;
+        }
+        .search-box button {
+            background: #e67e22;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .search-box button:hover {
+            background: #d35400;
+        }
+
+        /* Section Styling */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .section-title h2 {
+            font-size: 32px;
+            color: #2c3e50;
+        }
+        .section-title p {
+            color: #777;
+        }
+
+        /* Property Grid */
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .property-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .property-card:hover {
+            transform: translateY(-5px);
+        }
+        .property-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        .property-details {
+            padding: 20px;
+        }
+        .property-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #e67e22;
+            margin-bottom: 10px;
+        }
+        .property-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .property-location {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        .btn {
+            display: inline-block;
+            background: #2c3e50;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #e67e22;
+        }
+
+        /* Lead Generation Contact Section */
+        .contact-section {
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .contact-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .contact-form .full-width {
+            grid-column: span 2;
+        }
+        .contact-form input, .contact-form select, .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .contact-form textarea {
+            resize: vertical;
+            height: 100px;
+        }
+        .contact-form button {
+            grid-column: span 2;
+            background: #e67e22;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .contact-form button:hover {
+            background: #d35400;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+        footer p {
+            font-size: 14px;
+            color: #bdc3c7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .search-box {
+                flex-direction: column;
+            }
+            .contact-form {
+                grid-template-columns: 1fr;
+            }
+            .contact-form .full-width, .contact-form button {
+                grid-column: span 1;
+            }
+            .nav-links {
+                display: none; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">Lucknow<span>ApnaGhar</span></div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#properties">Properties</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Find Your Dream Property in Lucknow</h1>
+        <p>Explore verified flats, villas, plots, and commercial spaces across prime locations.</p>
+        
+        <div class="search-box">
+            <select>
+                <option value="">Property Type</option>
+                <option value="apartment">Apartment / Flat</option>
+                <option value="villa">Villa</option>
+                <option value="plot">Plot / Land</option>
+            </select>
+            <input type="text" placeholder="Location (e.g., Gomti Nagar, Hazratganj)">
+            <button>Search</button>
+        </div>
+    </section>
+
+    <!-- Featured Properties Section -->
+    <section id="properties" class="container">
+        <div class="section-title">
+            <h2>Featured Properties</h2>
+            <p>Handpicked properties available for sale in Lucknow</p>
+        </div>
+
+        <div class="property-grid">
+            <!-- Property 1 -->
+            <div class="property-card">
+                <div class="property-img" style="background-image: url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="property-details">
+                    <div class="property-price">₹ 75 Lakhs</div>
+                    <div class="property-title">3 BHK Luxury Apartment</div>
+                    <div class="property-location">📍 Gomti Nagar Extension, Lucknow</div>
+                    <a href="#contact" class="btn">Enquire Now</a>
+                </div>
+            </div>
+
+            <!-- Property 2 -->
+            <div class="property-card">
+                <div class="property-img" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="property-details">
+                    <div class="property-price">₹ 1.25 Cr</div>
+                    <div class="property-title">Independent Duplex Villa</div>
+                    <div class="property-location">📍 Amar Shaheed Path, Lucknow</div>
+                    <a href="#contact" class="btn">Enquire Now</a>
+                </div>
+            </div>
+
+            <!-- Property 3 -->
+            <div class="property-card">
+                <div class="property-img" style="background-image: url('https://images.unsplash.com/photo-1592595896616-c37162298647?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="property-details">
+                    <div class="property-price">₹ 45 Lakhs</div>
+                    <div class="property-title">Residential Plot</div>
+                    <div class="property-location">📍 Faizabad Road, Lucknow</div>
+                    <a href="#contact" class="btn">Enquire Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Lead Generation Section -->
+    <section id="contact" class="container">
+        <div class="section-title">
+            <h2>Get In Touch</h2>
+            <p>Looking to buy, sell, or rent property in Lucknow? Drop your details below!</p>
+        </div>
+
+        <div class="contact-section">
+            <!-- Tip for GitHub: You can link this form to a free backend service like Formspree (formspree.io) by adding: action="https://formspree.io/f/your-form-id" method="POST" -->
+            <form class="contact-form" action="#" method="POST">
+                <input type="text" placeholder="Your Full Name" required>
+                <input type="tel" placeholder="Phone Number (WhatsApp preferred)" required>
+                <select class="full-width" required>
+                    <option value="">I am looking to...</option>
+                    <option value="buy">Buy a Property</option>
+                    <option value="sell">Sell a Property</option>
+                    <option value="rent">Rent / Lease a Property</option>
+                </select>
+                <textarea class="full-width" placeholder="Describe your requirement (e.g., 3 BHK in Gomti Nagar under 80 Lakhs)"></textarea>
+                <button type="submit">Submit Enquiry</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3>www.lucknowapnaghar.com</h3>
+        <p>Your Trusted Real Estate Partner in Lucknow | Call Us: +91-9876543210</p>
+        <p style="margin-top: 15px;">&copy; 2026 Lucknow Apna Ghar. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
